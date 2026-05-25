@@ -1,0 +1,26 @@
+{
+  "available_years": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    9
+  ],
+  "idx_to_year": {
+    "0": 1,
+    "1": 2,
+    "2": 3,
+    "3": 4,
+    "4": 6,
+    "5": 8,
+    "6": 9
+  },
+  "num_classes": 7,
+  "img_size": [
+    300,
+    300
+  ],
+  "model_path": "best_chenpi_year_model.h5"
+}

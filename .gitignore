@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# TensorFlow/Keras models (too large)
+*.h5
+*.hdf5
+*.pb
+*.pt
+*.pth
+*.ckpt
+
+# Images
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Env files
+.env
+.env.local
+
+# Miniprogram
+.miniprogram/

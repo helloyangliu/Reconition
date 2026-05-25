@@ -1,0 +1,125 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+  <!-- 结果卡片 -->
+  <view class="result-card">
+    <view class="result-header">
+      <text class="result-icon">🎉</text>
+      <text class="result-title">识别完成</text>
+    </view>
+
+    <!-- 年份识别结果 -->
+    <view wx:if="{{result.type === 'year' || result.type === 'all'}}" class="prediction-result">
+      <view class="result-type-tag">年份识别</view>
+      <view class="year-display">
+        <text class="year-value">{{result.predicted_year}}</text>
+        <text class="year-unit">年陈皮</text>
+      </view>
+
+      <view class="confidence-bar">
+        <view class="confidence-label">
+          <text>置信度</text>
+          <text class="confidence-value">{{result.confidence}}%</text>
+        </view>
+        <view class="progress-bg">
+          <view
+            class="progress-fill"
+            style="width: {{result.confidence}}%"
+          ></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 产地识别结果 -->
+    <view wx:if="{{result.type === 'origin' || result.type === 'all'}}" class="prediction-result origin-result">
+      <view class="result-type-tag origin">产地识别</view>
+      <view class="origin-display">
+        <text class="origin-icon">{{result.is_xinhui ? '✅' : '⚠️'}}</text>
+        <text class="origin-label">{{result.origin_label}}</text>
+      </view>
+
+      <view class="confidence-bar">
+        <view class="confidence-label">
+          <text>置信度</text>
+          <text class="confidence-value">{{result.confidence}}%</text>
+        </view>
+        <view class="progress-bg">
+          <view
+            class="progress-fill {{result.is_xinhui ? 'origin' : 'warning'}}"
+            style="width: {{result.confidence}}%"
+          ></view>
+        </view>
+      </view>
+
+      <view class="origin-detail">
+        <view class="origin-item">
+          <text class="origin-item-label">新会陈皮概率</text>
+          <text class="origin-item-value">{{result.xinhui_probability * 100}}%</text>
+        </view>
+        <view class="origin-item">
+          <text class="origin-item-label">普通陈皮概率</text>
+          <text class="origin-item-value">{{result.other_probability * 100}}%</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Top3 预测（仅年份识别时显示） -->
+    <view wx:if="{{result.type === 'year' && result.top3_predictions}}" class="top3-section">
+      <view class="top3-title">Top 3 预测结果</view>
+      <view class="top3-list">
+        <view
+          wx:for="{{result.top3_predictions}}"
+          wx:key="index"
+          class="top3-item {{index === 0 ? 'active' : ''}}"
+        >
+          <view class="top3-rank">{{index + 1}}</view>
+          <view class="top3-content">
+            <text class="top3-year">{{item.year}}年陈皮</text>
+            <text class="top3-prob">{{item.probability_percent}}%</text>
+          </view>
+          <view
+            class="top3-bar"
+            style="width: {{item.probability_value}}%"
+          ></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 综合结果（全部识别时显示） -->
+  <view wx:if="{{result.type === 'all'}}" class="combined-result-card">
+    <view class="combined-title">综合识别结果</view>
+    <view class="combined-content">
+      <view class="combined-item">
+        <text class="combined-icon">📅</text>
+        <view class="combined-info">
+          <text class="combined-label">预测年份</text>
+          <text class="combined-value">{{result.year.predicted_year}}年陈皮</text>
+        </view>
+      </view>
+      <view class="combined-item">
+        <text class="combined-icon">📍</text>
+        <view class="combined-info">
+          <text class="combined-label">产地判断</text>
+          <text class="combined-value {{result.origin.is_xinhui ? 'xinhui' : 'other'}}">{{result.origin.origin_label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="tips-card">
+    <view class="tips-title">温馨提示</view>
+    <view class="tips-content">
+      <text>• 识别结果仅供参考</text>
+      <text>• 实际年份可能因存储条件等因素有所偏差</text>
+      <text>• 新会陈皮具有独特的香气和口感</text>
+      <text>• 建议结合专业鉴定意见</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn-secondary" bindtap="goBack">返回</button>
+    <button class="btn-primary" bindtap="predictAgain">重新识别</button>
+  </view>
+</view>

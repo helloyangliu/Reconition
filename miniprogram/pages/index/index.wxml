@@ -1,0 +1,120 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <view class="logo">
+      <text class="logo-text">🍊</text>
+    </view>
+    <view class="header-title">陈皮识别系统</view>
+    <view class="header-subtitle">智能识别陈皮年份与产地</view>
+  </view>
+
+  <!-- 上传区域 -->
+  <view class="upload-section">
+    <view class="card">
+      <view class="section-title">上传陈皮图片</view>
+
+      <!-- 识别类型选择 -->
+      <view class="identify-type-section">
+        <view class="type-label">选择识别类型</view>
+        <view class="type-options">
+          <view
+            class="type-item {{identifyType === 'year' ? 'active' : ''}}"
+            bindtap="selectIdentifyType"
+            data-type="year"
+          >
+            <text class="type-icon">📅</text>
+            <text class="type-name">年份识别</text>
+          </view>
+          <view
+            class="type-item {{identifyType === 'origin' ? 'active' : ''}}"
+            bindtap="selectIdentifyType"
+            data-type="origin"
+          >
+            <text class="type-icon">📍</text>
+            <text class="type-name">产地识别</text>
+          </view>
+          <view
+            class="type-item {{identifyType === 'all' ? 'active' : ''}}"
+            bindtap="selectIdentifyType"
+            data-type="all"
+          >
+            <text class="type-icon">🔍</text>
+            <text class="type-name">全部识别</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="upload-area" bindtap="chooseImage">
+        <image
+          wx:if="{{imagePath}}"
+          class="preview-image"
+          src="{{imagePath}}"
+          mode="aspectFill"
+        ></image>
+        <view wx:else class="upload-placeholder">
+          <text class="upload-icon">📷</text>
+          <text class="upload-text">点击上传图片</text>
+          <text class="upload-tip">支持 JPG、PNG 格式</text>
+        </view>
+      </view>
+
+      <!-- 图片已上传时的操作按钮 -->
+      <view wx:if="{{imagePath}}" class="image-actions">
+        <button class="btn-secondary" bindtap="clearImage">重新选择</button>
+        <button
+          class="btn-primary"
+          bindtap="predict"
+          loading="{{loading}}"
+          disabled="{{loading}}"
+        >
+          {{loading ? '识别中...' : '开始识别'}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 使用说明 -->
+  <view class="info-section">
+    <view class="card">
+      <view class="section-title">识别类型说明</view>
+      <view class="info-item">
+        <text class="info-icon">📅</text>
+        <text class="info-text">年份识别：识别陈皮的储存年份（1-9年）</text>
+      </view>
+      <view class="info-item">
+        <text class="info-icon">📍</text>
+        <text class="info-text">产地识别：判断是否为正宗新会陈皮</text>
+      </view>
+      <view class="info-item">
+        <text class="info-icon">🔍</text>
+        <text class="info-text">全部识别：同时进行年份和产地识别</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能特点 -->
+  <view class="features-section">
+    <view class="card">
+      <view class="section-title">功能特点</view>
+      <view class="feature-grid">
+        <view class="feature-item">
+          <text class="feature-icon">🎯</text>
+          <text class="feature-name">准确识别</text>
+        </view>
+        <view class="feature-item">
+          <text class="feature-icon">⚡</text>
+          <text class="feature-name">快速响应</text>
+        </view>
+        <view class="feature-item">
+          <text class="feature-icon">📊</text>
+          <text class="feature-name">置信度分析</text>
+        </view>
+        <view class="feature-item">
+          <text class="feature-icon">🔒</text>
+          <text class="feature-name">安全可靠</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

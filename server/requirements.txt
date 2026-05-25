@@ -1,0 +1,5 @@
+flask==2.3.0
+flask-cors==4.0.0
+tensorflow==2.6.0
+pillow==11.3.0
+numpy==1.19.5

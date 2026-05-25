@@ -1,0 +1,227 @@
+/* pages/index/index.wxss */
+
+.header {
+  text-align: center;
+  padding: 60rpx 30rpx 40rpx;
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+  border-radius: 0 0 60rpx 60rpx;
+  margin: -30rpx -30rpx 40rpx -30rpx;
+  box-shadow: 0 8rpx 20rpx rgba(255, 107, 107, 0.3);
+}
+
+.logo {
+  margin-bottom: 20rpx;
+}
+
+.logo-text {
+  font-size: 80rpx;
+}
+
+.header-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 10rpx;
+}
+
+.header-subtitle {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+/* 识别类型选择 */
+.identify-type-section {
+  margin-bottom: 30rpx;
+}
+
+.type-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.type-options {
+  display: flex;
+  gap: 20rpx;
+}
+
+.type-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  background: #fafafa;
+  border-radius: 16rpx;
+  border: 3rpx solid transparent;
+  transition: all 0.3s;
+}
+
+.type-item.active {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 142, 142, 0.1) 100%);
+  border-color: #FF6B6B;
+}
+
+.type-icon {
+  font-size: 50rpx;
+  margin-bottom: 10rpx;
+}
+
+.type-name {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.type-item.active .type-name {
+  color: #FF6B6B;
+  font-weight: bold;
+}
+
+/* 上传区域 */
+.upload-area {
+  width: 100%;
+  height: 400rpx;
+  border: 3rpx dashed #ddd;
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+  background: #fafafa;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.upload-area:active {
+  border-color: #FF6B6B;
+  background: #fff5f5;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx;
+}
+
+.upload-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.upload-text {
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.upload-tip {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 图片操作按钮 */
+.image-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.image-actions button {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+  border-radius: 44rpx;
+  margin: 0;
+}
+
+.btn-secondary {
+  background: #f5f5f5;
+  color: #666;
+  border: 1rpx solid #e0e0e0;
+}
+
+.btn-secondary::after {
+  border: none;
+}
+
+/* 使用说明 */
+.info-section {
+  margin-bottom: 30rpx;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.info-icon {
+  width: 60rpx;
+  height: 60rpx;
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 28rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.info-text {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 功能特点 */
+.features-section {
+  margin-bottom: 30rpx;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  background: #fafafa;
+  border-radius: 16rpx;
+}
+
+.feature-icon {
+  font-size: 60rpx;
+  margin-bottom: 10rpx;
+}
+
+.feature-name {
+  font-size: 26rpx;
+  color: #666;
+}
